@@ -1,0 +1,18 @@
+{
+  "name": "Дурак Онлайн",
+  "short_name": "Дурак",
+  "description": "Настоящий Подкидной и Переводной Дурак с друзьями по сети",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071b13",
+  "theme_color": "#0b2e20",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

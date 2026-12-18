@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#145a3e"/>
+      <stop offset="100%" stop-color="#071b13"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fce38a"/>
+      <stop offset="100%" stop-color="#d49b27"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g transform="translate(256 266) rotate(-12)">
+    <rect x="-105" y="-145" width="180" height="260" rx="22" fill="#f9f7f2" stroke="url(#gold)" stroke-width="6"/>
+    <text x="-78" y="-92" font-family="Georgia, serif" font-size="48" font-weight="bold" fill="#18181b">A</text>
+    <text x="-76" y="-50" font-family="Georgia, serif" font-size="38" fill="#18181b">♠</text>
+  </g>
+  <g transform="translate(286 254) rotate(10)">
+    <rect x="-85" y="-145" width="180" height="260" rx="22" fill="#ffffff" stroke="url(#gold)" stroke-width="6"/>
+    <text x="-58" y="-92" font-family="Georgia, serif" font-size="48" font-weight="bold" fill="#dc2626">K</text>
+    <text x="-56" y="-50" font-family="Georgia, serif" font-size="38" fill="#dc2626">♥</text>
+    <text x="5" y="32" text-anchor="middle" font-family="Georgia, serif" font-size="92" fill="#dc2626">♥</text>
+  </g>
+</svg>

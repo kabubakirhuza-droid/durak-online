@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b2e20" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Дурак Онлайн</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="toast-container"></div>
+
+  <!-- HOME SCREEN -->
+  <main id="screen-home" class="screen active">
+    <div class="home-card glass">
+      <div class="brand">
+        <div class="brand-cards">
+          <span class="mini-card black">A♠</span>
+          <span class="mini-card red">K♥</span>
+        </div>
+        <h1>Дурак Онлайн</h1>
+        <p class="subtitle">Подкидной и Переводной • 2–6 игроков</p>
+      </div>
+
+      <div class="form-group">
+        <label for="player-name">Ваше имя</label>
+        <input id="player-name" type="text" maxlength="18" placeholder="Например, Артём" autocomplete="off" />
+      </div>
+
+      <div class="form-group">
+        <label>Выберите аватар</label>
+        <div id="avatar-picker" class="avatar-picker"></div>
+      </div>
+
+      <button id="btn-create-room" class="btn btn-gold btn-lg">
+        <span>Создать комнату</span>
+      </button>
+
+      <div class="divider"><span>или войти по коду</span></div>
+
+      <div class="join-row">
+        <input id="room-code-input" type="text" maxlength="4" placeholder="КОД" autocomplete="off" />
+        <button id="btn-join-room" class="btn btn-emerald">Войти</button>
+      </div>
+
+      <button id="btn-install-pwa" class="btn btn-outline hidden">
+        📲 Установить как приложение
+      </button>
+    </div>
+  </main>
+
+  <!-- LOBBY SCREEN -->
+  <main id="screen-lobby" class="screen">
+    <div class="lobby-card glass">
+      <div class="lobby-header">
+        <div>
+          <span class="label-sm">Код комнаты</span>
+          <div class="room-code-badge" id="lobby-code">----</div>
+        </div>
+        <div class="lobby-header-actions">
+          <button id="btn-copy-link" class="btn btn-sm btn-emerald">🔗 Ссылка</button>
+          <button id="btn-leave-lobby" class="btn btn-sm btn-danger-outline">Выйти</button>
+        </div>
+      </div>
+
+      <div id="lan-hint" class="lan-hint hidden"></div>
+
+      <section class="lobby-section">
+        <div class="section-title">
+          <span>Игроки (<span id="lobby-player-count">0</span>/6)</span>
+          <button id="btn-add-bot" class="btn btn-xs btn-outline">+ Бот</button>
+        </div>
+        <div id="lobby-players" class="lobby-players"></div>
+      </section>
+
+      <section class="lobby-section" id="lobby-settings">
+        <div class="section-title"><span>Правила стола</span></div>
+        <div class="settings-grid">
+          <div class="setting-item">
+            <span>Режим</span>
+            <div class="segmented" data-setting="mode">
+              <button data-val="perevodnoy" class="active">Переводной</button>
+              <button data-val="podkidnoy">Подкидной</button>
+            </div>
+          </div>
+          <div class="setting-item">
+            <span>Колода</span>
+            <div class="segmented" data-setting="deckSize">
+              <button data-val="36" class="active">36 карт</button>
+              <button data-val="52">52 карты</button>
+            </div>
+          </div>
+          <div class="setting-item">
+            <span>Подкидывают</span>
+            <div class="segmented" data-setting="throwInRule">
+              <button data-val="all" class="active">Все</button>
+              <button data-val="neighbors">Соседи</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <button id="btn-start-game" class="btn btn-gold btn-lg">Начать игру</button>
+      <p id="waiting-host-msg" class="waiting-msg hidden">Ожидаем, пока хост запустит игру...</p>
+    </div>
+  </main>
+
+  <!-- GAME TABLE SCREEN -->
+  <main id="screen-game" class="screen">
+    <header class="game-topbar">
+      <div class="topbar-left">
+        <span class="pill-code" id="game-room-code">----</span>
+        <span class="pill-mode" id="game-mode-badge">Переводной</span>
+      </div>
+      <div class="topbar-right">
+        <button id="btn-sound" class="icon-btn" title="Звук">🔊</button>
+        <button id="btn-leave-game" class="icon-btn danger" title="Выйти">✕</button>
+      </div>
+    </header>
+
+    <!-- Opponents -->
+    <section id="opponents-row" class="opponents-row"></section>
+
+    <!-- Center Felt Table -->
+    <section class="table-arena">
+      <div class="deck-area">
+        <div id="deck-stack" class="deck-stack">
+          <div id="trump-card-slot" class="trump-card-slot"></div>
+          <div id="deck-back" class="card-back deck-back">
+            <span id="deck-count" class="deck-count">24</span>
+          </div>
+          <div id="empty-trump-indicator" class="empty-trump hidden"></div>
+        </div>
+        <div class="discard-info">Бито: <span id="discard-count">0</span></div>
+      </div>
+
+      <div id="table-cards" class="table-cards"></div>
+    </section>
+
+    <!-- Status Banner -->
+    <div id="status-banner" class="status-banner">Ожидание хода...</div>
+
+    <!-- Bottom Controls & Player Hand -->
+    <footer class="player-dock">
+      <div class="dock-toolbar">
+        <div id="me-badge" class="me-badge"></div>
+        <div class="action-buttons">
+          <button id="btn-take" class="btn btn-danger hidden">Взять карты</button>
+          <button id="btn-pass" class="btn btn-gold hidden">Бито</button>
+        </div>
+        <div class="reactions-bar">
+          <button class="react-btn" data-emoji="👍">👍</button>
+          <button class="react-btn" data-emoji="😂">😂</button>
+          <button class="react-btn" data-emoji="🔥">🔥</button>
+          <button class="react-btn" data-emoji="😱">😱</button>
+        </div>
+      </div>
+
+      <div id="my-hand" class="my-hand"></div>
+    </footer>
+
+    <!-- Floating Reactions -->
+    <div id="floating-reactions" class="floating-reactions"></div>
+  </main>
+
+  <!-- GAME OVER MODAL -->
+  <div id="modal-gameover" class="modal hidden">
+    <div class="modal-card glass">
+      <div class="gameover-emoji" id="gameover-emoji">🏆</div>
+      <h2 id="gameover-title">Игра окончена!</h2>
+      <p id="gameover-subtitle" class="subtitle"></p>
+      <div id="gameover-standings" class="standings-list"></div>
+      <div class="modal-actions">
+        <button id="btn-rematch" class="btn btn-gold btn-lg hidden">Сыграть ещё раз</button>
+        <button id="btn-back-home" class="btn btn-outline">Выйти в меню</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
